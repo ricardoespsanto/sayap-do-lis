@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sayap do Lis — Leiria</title>
+<meta name="description" content="Empreendimento contemporâneo nas margens do Rio Lis. T0 e T1 duplex ainda disponíveis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:#161412; --bone:#f3efe8; --paper:#faf7f2; --muted:#6e675f;
+    --line:#ddd6cb; --bronze:#9a7344; --bronze-deep:#6d4f2c;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bone); color: var(--ink); font-family: Manrope, system-ui, sans-serif; line-height: 1.5; }
+  button, a.btn { cursor: pointer; }
+  img, video { display: block; max-width: 100%; }
+  header {
+    position: fixed; inset: 0 0 auto 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: .75rem 1.25rem; background: color-mix(in srgb, var(--bone) 88%, transparent);
+    backdrop-filter: blur(12px); border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  }
+  .brand { font-family: Newsreader, Georgia, serif; font-size: 1.25rem; color: inherit; text-decoration: none; }
+  nav { display: none; gap: 1.75rem; }
+  nav a { color: var(--muted); text-decoration: none; font-size: .9rem; }
+  nav a:hover { color: var(--ink); }
+  .cta {
+    background: var(--ink); color: var(--paper); border: 0; padding: .7rem 1rem;
+    font: inherit; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; text-decoration: none;
+  }
+  .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; color: var(--paper); }
+  .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero .shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(22,20,18,.82), rgba(22,20,18,.25) 45%, rgba(22,20,18,.2)); }
+  .hero-copy { position: relative; z-index: 1; padding: 7rem 1.25rem 3rem; }
+  .kicker { font-size: .75rem; letter-spacing: .28em; text-transform: uppercase; color: var(--bronze); }
+  .hero .kicker { color: rgba(250,247,242,.8); margin-bottom: 1rem; }
+  h1 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(3.4rem, 10vw, 7rem); line-height: .92; }
+  .lead { margin-top: 1.4rem; max-width: 34rem; font-size: 1.05rem; color: rgba(250,247,242,.9); }
+  .row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+  .btn { display: inline-block; padding: .8rem 1.15rem; font-size: .9rem; text-decoration: none; }
+  .btn-light { background: var(--paper); color: var(--ink); }
+  .btn-ghost { border: 1px solid rgba(250,247,242,.5); color: var(--paper); }
+  .split { display: grid; }
+  .split img { width: 100%; height: 100%; min-height: 420px; object-fit: cover; }
+  .copy { padding: 3.5rem 1.5rem; display: flex; flex-direction: column; gap: 1.2rem; justify-content: center; }
+  h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1.1; }
+  .muted { color: var(--muted); }
+  .map { color: var(--bronze-deep); }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .fact { padding: 1.6rem 1.4rem; border-right: 1px solid var(--line); }
+  .fact:nth-child(2n) { border-right: 0; }
+  .fact b { display: block; font-family: Newsreader, Georgia, serif; font-size: 3rem; font-weight: 400; }
+  .fact span { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 4rem 1.5rem; }
+  .two { display: grid; gap: 2.5rem; }
+  .specs { list-style: none; border-top: 1px solid var(--line); }
+  .specs li { padding: .75rem 0; border-bottom: 1px solid var(--line); font-size: .95rem; }
+  .units { background: var(--paper); }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+  .grid2 { display: grid; gap: 1.4rem; }
+  article { border: 1px solid var(--line); background: var(--bone); }
+  article img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+  .pad { padding: 1.25rem; display: flex; flex-direction: column; gap: .9rem; }
+  .titleline { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; }
+  .titleline h3 { font-family: Newsreader, Georgia, serif; font-size: 1.8rem; font-weight: 400; }
+  dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; font-size: .9rem; }
+  dt { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .outline {
+    align-self: flex-start; background: transparent; border: 1px solid var(--ink); color: var(--ink);
+    padding: .65rem 1rem; font: inherit; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+  }
+  .outline:hover { background: var(--ink); color: var(--paper); }
+  .gallery { display: grid; gap: .7rem; }
+  .tile { position: relative; border: 0; padding: 0; background: none; }
+  .tile img { width: 100%; height: 18rem; object-fit: cover; }
+  .tile span {
+    position: absolute; left: 0; right: 0; bottom: 0; text-align: left;
+    padding: .7rem 1rem; color: var(--paper); font-size: .9rem;
+    background: linear-gradient(to top, rgba(22,20,18,.7), transparent);
+  }
+  .contact { background: var(--ink); color: var(--paper); }
+  form, .thanks { display: flex; flex-direction: column; gap: .75rem; }
+  label { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(250,247,242,.65); }
+  input, select {
+    display: block; width: 100%; margin-top: .3rem; padding: .75rem;
+    background: transparent; color: var(--paper); border: 1px solid rgba(250,247,242,.25); font: inherit; font-size: 1rem;
+  }
+  select { background: var(--ink); }
+  input:focus, select:focus { outline: none; border-color: var(--bronze); }
+  .submit { margin-top: .4rem; background: var(--paper); color: var(--ink); border: 0; padding: .85rem; font: inherit; }
+  .thanks { border: 1px solid rgba(250,247,242,.2); padding: 1.5rem; }
+  .thanks h3 { font-family: Newsreader, Georgia, serif; font-size: 2rem; font-weight: 400; }
+  footer { display: flex; justify-content: space-between; gap: .75rem; flex-wrap: wrap; padding: 1.4rem 1.5rem; font-size: .75rem; color: var(--muted); }
+  .lightbox { position: fixed; inset: 0; z-index: 40; background: rgba(22,20,18,.92); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+  .lightbox[hidden] { display: none; }
+  .lightbox img { max-height: 88vh; max-width: 100%; object-fit: contain; }
+  .x { position: absolute; top: 1rem; right: 1rem; background: none; border: 0; color: var(--paper); font-size: 1.6rem; }
+  @media (min-width: 800px) {
+    header { padding: .75rem 2rem; }
+    nav { display: flex; }
+    .hero-copy { padding: 8rem 2.5rem 4rem; }
+    .split { grid-template-columns: 7fr 5fr; }
+    .copy { padding: 4rem 3rem; }
+    .facts { grid-template-columns: repeat(4, 1fr); }
+    .fact { border-right: 1px solid var(--line); }
+    .fact:last-child { border-right: 0; }
+    .two, .contact .wrap, .grid2 { grid-template-columns: 1fr 1fr; }
+    .contact .wrap { display: grid; }
+    .gallery { grid-template-columns: repeat(3, 1fr); }
+    .wide { grid-column: span 2; }
+    .tall { grid-column: span 2; grid-row: span 2; }
+    .tile img { height: 100%; min-height: 18rem; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#topo">Sayap do Lis</a>
+  <nav>
+    <a href="#lugar">Lugar</a>
+    <a href="#unidades">Disponíveis</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <a class="cta" href="#contacto">Pedir contacto</a>
+</header>
+
+<section class="hero" id="topo">
+  <video autoplay muted loop playsinline poster="media/hero.jpg">
+    <source src="media/hero.mp4" type="video/mp4">
+  </video>
+  <div class="shade"></div>
+  <div class="hero-copy">
+    <p class="kicker">Leiria · margens do Rio Lis</p>
+    <h1>Abrir asas<br>sobre o Lis.</h1>
+    <p class="lead">Arquitetura contemporânea entre o percurso pedonal do Polis e o centro de Leiria. Quatro frações ainda livres — de estúdio a duplex.</p>
+    <div class="row">
+      <a class="btn btn-light" href="#unidades">Ver oportunidades</a>
+      <a class="btn btn-ghost" href="#galeria">Percorrer imagens</a>
+    </div>
+  </div>
+</section>
+
+<section class="split" id="lugar">
+  <img src="media/aerial.png" alt="Vista aérea do Sayap do Lis junto ao rio">
+  <div class="copy">
+    <p class="kicker">O projeto</p>
+    <h2>Leveza, movimento, liberdade.</h2>
+    <p class="muted">Nas margens históricas do Rio Lis, o Sayap traduz um gesto aberto: volumes claros, varandas recortadas e uma relação direta com a água e a cidade. Serviços, cultura e gastronomia ficam a minutos; as ligações principais também.</p>
+    <p>Rua do Arrabalde da Ponte, n.º 10 · 2415-372 Leiria</p>
+    <a class="map" href="https://www.google.com/maps?q=39.752000,-8.807361" target="_blank" rel="noreferrer">Abrir no mapa</a>
+  </div>
+</section>
+
+<section class="facts">
+  <div class="fact"><b>4</b><span>pisos</span></div>
+  <div class="fact"><b>19</b><span>frações</span></div>
+  <div class="fact"><b>A</b><span>classe energética</span></div>
+  <div class="fact"><b>2028</b><span>entrega · dezembro</span></div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <div>
+      <p class="kicker">Construção</p>
+      <h2>Feito para durar quieto.</h2>
+      <p class="muted" style="margin-top:1rem">Sistema estrutural ADVANCE, exclusivo JPaiva, com conforto acústico e eficiência A.</p>
+    </div>
+    <ul class="specs">
+      <li>Estrutura ADVANCE em betão armado</li>
+      <li>Isolamento acústico e laje maciça</li>
+      <li>Climatização multi-split</li>
+      <li>Águas sanitárias por bomba de calor</li>
+      <li>Caixilharia de alumínio com corte térmico</li>
+      <li>Vidro duplo baixo emissivo</li>
+      <li>Interruptores EFAPEL</li>
+      <li>Tipologias T0, T0+1 e T1 duplex</li>
+    </ul>
+  </div>
+</section>
+
+<section class="units" id="unidades">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="kicker">Últimas quatro</p>
+        <h2>Ainda disponíveis</h2>
+      </div>
+      <p class="muted" style="max-width:18rem">Atualizado a 16 de dezembro de 2026. As restantes 15 frações estão vendidas.</p>
+    </div>
+    <div class="grid2" id="cards"></div>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="wrap">
+    <p class="kicker">Imagens do projeto</p>
+    <h2 style="margin: .5rem 0 1.6rem">Exterior e interiores</h2>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Contacto</p>
+      <h2>Fale sobre as oportunidades.</h2>
+      <p class="muted" style="margin-top:1rem;color:rgba(250,247,242,.75)">Deixe o nome e um contacto. Este formulário abre o seu email para a equipa comercial.</p>
+      <p style="margin-top:2rem;font-size:.85rem;color:rgba(250,247,242,.55)">Promotor: JPaiva Investimentos · Construtor: JPaiva</p>
+    </div>
+    <form id="form">
+      <label>Nome<input required name="nome"></label>
+      <label>Email<input required type="email" name="email"></label>
+      <label>Telefone<input name="tel"></label>
+      <label>Interesse
+        <select name="interesse" id="interesse">
+          <option>Qualquer disponível</option>
+          <option>Fração B</option>
+          <option>Fração H</option>
+          <option>Fração I</option>
+          <option>Fração P</option>
+        </select>
+      </label>
+      <button class="submit" type="submit">Ser contactado</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <span>Sayap do Lis · Leiria</span>
+  <span>Imagens e filme do empreendimento</span>
+</footer>
+
+<div class="lightbox" id="lb" hidden>
+  <button class="x" type="button" aria-label="Fechar">×</button>
+  <img alt="" id="lbimg">
+</div>
+
+<script>
+const units = [
+  { id:"B", type:"T0", floor:"R/C", area:"21 m²", price:"185 000 €", image:"media/cam8.jpg", note:"Estúdio luminoso, rés-do-chão." },
+  { id:"H", type:"T0", floor:"1.º", area:"21 m²", price:"191 000 €", image:"media/cam9.jpg", note:"Piso elevado, luz cruzada." },
+  { id:"I", type:"T0", floor:"1.º", area:"21 m²", price:"191 000 €", image:"media/cam7.png", note:"Planta compacta, acabamentos premium." },
+  { id:"P", type:"T1 Duplex", floor:"2.º e 3.º", area:"39 m²", price:"248 000 €", image:"media/t1.png", note:"Duplex com varanda de 5 m²." }
+];
+const shots = [
+  ["media/ext1.jpg","Fachada — CAM 03","tall"],
+  ["media/ext2.jpg","Volume e rio — CAM 04",""],
+  ["media/ext3.jpg","Coroamento — CAM 10",""],
+  ["media/cam10.png","Sala e cozinha",""],
+  ["media/t2.png","T1 duplex — estar","wide"],
+  ["media/t3.png","T1 duplex — suite",""],
+  ["media/t4.png","T1 duplex — mezzanine",""],
+  ["media/t5.png","T1 duplex — detalhe",""],
+  ["media/enhance.png","Interior, luz natural","wide"]
+];
+const cards = document.getElementById("cards");
+units.forEach(u => {
+  const el = document.createElement("article");
+  el.innerHTML = `<button class="tile" data-src="${u.image}"><img src="${u.image}" alt="Fração ${u.id}"></button>
+    <div class="pad">
+      <div class="titleline"><h3>Fração ${u.id}</h3><p>${u.price}</p></div>
+      <p class="muted">${u.note}</p>
+      <dl><div><dt>Tipo</dt><dd>${u.type}</dd></div><div><dt>Piso</dt><dd>${u.floor}</dd></div><div><dt>Útil</dt><dd>${u.area}</dd></div></dl>
+      <button class="outline" data-unit="Fração ${u.id}" type="button">Quero esta</button>
+    </div>`;
+  cards.appendChild(el);
+});
+const gal = document.getElementById("gallery");
+shots.forEach(([src, cap, cls]) => {
+  const b = document.createElement("button");
+  b.className = "tile " + cls;
+  b.dataset.src = src;
+  b.innerHTML = `<img src="${src}" alt="${cap}"><span>${cap}</span>`;
+  gal.appendChild(b);
+});
+const lb = document.getElementById("lb");
+const lbimg = document.getElementById("lbimg");
+document.body.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-src]");
+  if (t && t.dataset.src) { lbimg.src = t.dataset.src; lb.hidden = false; }
+  const u = e.target.closest("[data-unit]");
+  if (u) {
+    document.getElementById("interesse").value = u.dataset.unit;
+    document.getElementById("contacto").scrollIntoView({behavior:"smooth"});
+  }
+});
+lb.addEventListener("click", (e) => { if (e.target === lb || e.target.classList.contains("x")) lb.hidden = true; });
+document.getElementById("form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const d = new FormData(e.target);
+  const body = `Nome: ${d.get("nome")}\nEmail: ${d.get("email")}\nTelefone: ${d.get("tel")||"—"}\nInteresse: ${d.get("interesse")}`;
+  location.href = "mailto:geral@jpaiva.pt?subject=" + encodeURIComponent("Sayap do Lis — " + d.get("interesse")) + "&body=" + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
